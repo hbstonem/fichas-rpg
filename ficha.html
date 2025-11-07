@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Ficha</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="ficha">
+    <div class="nome" id="nome">CARREGANDO...</div>
+    <div class="vida" id="vida">0/0</div>
+    <div class="det" id="det">0</div>
+  </div>
+
+<script>
+  const socket = io();
+  const nomeFicha = window.location.pathname.split("/").pop().replace(".html","");
+
+  socket.emit("entrarFicha", nomeFicha);
+
+  socket.on("atualizarFicha", (ficha) => {
+    document.getElementById("nome").textContent = ficha.nome;
+    document.getElementById("vida").textContent = ficha.vida;
+    document.getElementById("det").textContent = ficha.det;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Painel das Fichas</title>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<style>
+  body {
+    background-color: #0b0b0b;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+  }
+  input, select {
+    width: 250px;
+    padding: 10px;
+    font-size: 18px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+  }
+  button {
+    background-color: #b30000;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  button:hover { background-color: #ff3030; }
+</style>
+</head>
+<body>
+  <h1>🎮 Controle de Fichas</h1>
+
+  <input id="nomeFicha" placeholder="Nome da ficha (ex: jae-yoon)">
+  <button onclick="entrar()">Entrar</button>
+
+  <div id="painel" style="display:none;">
+    <hr>
+    <h2 id="tituloFicha"></h2>
+    <input id="nome" placeholder="Nome"><br>
+    <input id="vida" placeholder="Vida (ex: 45/60)"><br>
+    <input id="det" placeholder="Determinação"><br>
+    <button onclick="salvar()">Salvar Alterações</button>
+  </div>
+
+<script>
+  const socket = io();
+  let nomeFicha = null;
+
+  function entrar() {
+    nomeFicha = document.getElementById("nomeFicha").value.toLowerCase().trim();
+    if (!nomeFicha) return alert("Digite o nome da ficha!");
+    document.getElementById("painel").style.display = "block";
+    document.getElementById("tituloFicha").innerText = nomeFicha.toUpperCase();
+    socket.emit("entrarFicha", nomeFicha);
+  }
+
+  socket.on("atualizarFicha", (ficha) => {
+    document.getElementById("nome").value = ficha.nome;
+    document.getElementById("vida").value = ficha.vida;
+    document.getElementById("det").value = ficha.det;
+  });
+
+  function salvar() {
+    const ficha = {
+      nome: document.getElementById("nome").value,
+      vida: document.getElementById("vida").value,
+      det: document.getElementById("det").value
+    };
+    socket.emit("editarFicha", { nomeFicha, ficha });
+  }
+</script>
+</body>
+</html>

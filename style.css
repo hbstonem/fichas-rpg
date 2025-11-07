@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+body {
+  margin: 0;
+  background: transparent;
+  font-family: 'Anton', sans-serif;
+}
+
+.ficha {
+  position: relative;
+  width: 420px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-right: 20px;
+}
+
+.nome {
+  font-size: 44px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 1px;
+  -webkit-text-stroke: 2px #b30000;
+  text-shadow: 0 0 8px #000, 0 0 12px #d00000, 0 0 20px #a00000;
+  margin-bottom: -2px;
+}
+
+.vida {
+  font-size: 36px;
+  color: #ff2a2a;
+  -webkit-text-stroke: 1.5px #660000;
+  text-shadow: 0 0 8px #000, 0 0 10px #ff0000, 0 0 16px #aa0000;
+  font-weight: 800;
+}
+
+.det {
+  position: absolute;
+  bottom: 8px;
+  left: 35px;
+  font-size: 26px;
+  color: #00b0ff;
+  -webkit-text-stroke: 1px #003366;
+  text-shadow: 0 0 8px #000, 0 0 10px #00b0ff, 0 0 18px #0066ff;
+  font-weight: 700;
+}
